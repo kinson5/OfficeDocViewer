@@ -10,7 +10,7 @@
 
 [![Version](https://img.shields.io/badge/release-v1.0-2563eb.svg?style=flat-square)](https://github.com/kinson5/OfficeDocViewer/releases/tag/v1.0.0)
 [![License](https://img.shields.io/badge/license-Freeware-10b981.svg?style=flat-square)](./LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%207%20~%2011%20(32%2F64--bit)-orange.svg?style=flat-square)](https://github.com/kinson5/OfficeDocViewer/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Windows%207~11%20%7C%20macOS%20(Apple%20Silicon%20%2B%20Intel)-orange.svg?style=flat-square)](https://github.com/kinson5/OfficeDocViewer/releases/latest)
 [![Homepage](https://img.shields.io/badge/homepage-GitHub%20Pages-0ea5e9.svg?style=flat-square)](https://kinson5.github.io/OfficeDocViewer/)
 [![Privacy](https://img.shields.io/badge/telemetry-100%25%20Offline-ef4444.svg?style=flat-square)](https://kinson5.github.io/OfficeDocViewer/privacy.html)
 
@@ -41,18 +41,24 @@
 
 ## 📦 下载与校验 (Downloads)
 
-从 [GitHub Releases v1.0.0](https://github.com/kinson5/OfficeDocViewer/releases/tag/v1.0.0) 免费下载 Windows 客户端（基于 Electron 22 LTS IA32 构建，原生兼容 **Windows 7 32位 / 64位** 至 **Windows 11**）：
+从 [GitHub Releases v1.0.0](https://github.com/kinson5/OfficeDocViewer/releases/tag/v1.0.0) 免费下载 **Windows** 与 **macOS** 客户端：
 
 | 发布类型 | 下载文件 | 体积 | 适用说明 |
 | :--- | :--- | :--- | :--- |
 | **Windows 安装包** | [`OfficeDocViewer-Setup-1.0.0-ia32.exe`](https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-Setup-1.0.0-ia32.exe) | 57 MB | 推荐，自定义图标、桌面快捷方式与文件关联，兼容 Win7 ~ Win11 |
 | **Windows 绿色便携版** | [`OfficeDocViewer-1.0.0-ia32-win.zip`](https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-ia32-win.zip) | 78 MB | 免安装，解压即运行 `OfficeDocViewer.exe` |
-| **SHA-256 校验清单** | [`SHA256SUMS.txt`](https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/SHA256SUMS.txt) | 204 B | 校验安装包的完整性和一致性 |
+| **macOS (Apple Silicon)** | [`OfficeDocViewer-1.0.0-mac-arm64.dmg`](https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-mac-arm64.dmg) | 103 MB | 适用于 M1 / M2 / M3 / M4 芯片 Mac |
+| **macOS (Intel x64)** | [`OfficeDocViewer-1.0.0-mac-x64.dmg`](https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-mac-x64.dmg) | 106 MB | 适用于 Intel 芯片 Mac |
+| **SHA-256 校验清单** | [`SHA256SUMS.txt`](https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/SHA256SUMS.txt) | 445 B | 校验下载文件的完整性和一致性 |
 
 ```text
 5dbde78c984f00b4032f1bcda63d3a2f9877db23d3dfb184a8986118a9c1594d  OfficeDocViewer-Setup-1.0.0-ia32.exe
 ff0c861c1ae65a7281ac34297d2d729ec47db2f981cee97cdc9baebedc6a906a  OfficeDocViewer-1.0.0-ia32-win.zip
+71448b42e76e89ff380e1b63b63c6af882cf1ef18df766646e8bdeea332f96bb  OfficeDocViewer-1.0.0-mac-arm64.dmg
+654f7c7978a7c2d89478bd6fcc7655e0ee05d7750822717d05ae7d7f7481726e  OfficeDocViewer-1.0.0-mac-x64.dmg
 ```
+
+> **macOS 首次启动提示**：若提示“无法验证开发者”，请在「系统设置 → 隐私与安全性」点击 **仍要打开**，或拖入「应用程序」后运行 `xattr -cr /Applications/办公文档查看器.app`。
 
 ---
 
