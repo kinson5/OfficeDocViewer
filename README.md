@@ -52,10 +52,10 @@
 | **SHA-256 校验清单** | [`SHA256SUMS.txt`](https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/SHA256SUMS.txt) | 445 B | 校验下载文件的完整性和一致性 |
 
 ```text
-5dbde78c984f00b4032f1bcda63d3a2f9877db23d3dfb184a8986118a9c1594d  OfficeDocViewer-Setup-1.0.0-ia32.exe
-ff0c861c1ae65a7281ac34297d2d729ec47db2f981cee97cdc9baebedc6a906a  OfficeDocViewer-1.0.0-ia32-win.zip
-71448b42e76e89ff380e1b63b63c6af882cf1ef18df766646e8bdeea332f96bb  OfficeDocViewer-1.0.0-mac-arm64.dmg
-654f7c7978a7c2d89478bd6fcc7655e0ee05d7750822717d05ae7d7f7481726e  OfficeDocViewer-1.0.0-mac-x64.dmg
+2a734defcbee6ddfd484676190ea47867eab1f700dd06de4fb27228ea39fe1cc  OfficeDocViewer-Setup-1.0.0-ia32.exe
+ac3c505c8f53095cb6c9cf76b86f8b04405c5d68d4c95c1d718c54e3b861f91f  OfficeDocViewer-1.0.0-ia32-win.zip
+e3f056ac65facb587e535a7b0dfacc839b4d1a487d83a8d06bec5654e40633a3  OfficeDocViewer-1.0.0-mac-arm64.dmg
+c0b71a7fa283873e07cb9220e6ccf0eaae1efea1b07099f1caaffe9ec310cbf2  OfficeDocViewer-1.0.0-mac-x64.dmg
 ```
 
 > **macOS 首次启动提示**：若提示“无法验证开发者”，请在「系统设置 → 隐私与安全性」点击 **仍要打开**，或拖入「应用程序」后运行 `xattr -cr /Applications/办公文档查看器.app`。
