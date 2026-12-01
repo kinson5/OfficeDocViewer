@@ -1,0 +1,84 @@
+<div align="center">
+
+# 办公文档查看器 (OfficeDocViewer)
+
+**免费、轻量、纯离线的桌面端办公文档查看器：支持国标 OFD、WPS (`.et` / `.wps`)、Office (`.docx` / `.xlsx` / `.xls` / `.csv`) 与 PDF 预览及一键导出 PDF。**
+
+[![Version](https://img.shields.io/badge/release-v1.0.0-2563eb.svg?style=flat-square)](https://github.com/kinson5/OfficeDocViewer/releases/tag/v1.0.0)
+[![License](https://img.shields.io/badge/license-Freeware-10b981.svg?style=flat-square)](./LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%207%20~%2011%20(32%2F64--bit)-orange.svg?style=flat-square)](https://github.com/kinson5/OfficeDocViewer/releases/latest)
+[![Homepage](https://img.shields.io/badge/homepage-GitHub%20Pages-0ea5e9.svg?style=flat-square)](https://kinson5.github.io/OfficeDocViewer/)
+[![Privacy](https://img.shields.io/badge/telemetry-100%25%20Offline-ef4444.svg?style=flat-square)](https://kinson5.github.io/OfficeDocViewer/privacy.html)
+
+**[官网主页](https://kinson5.github.io/OfficeDocViewer/)** · **[立即下载 v1.0.0](#下载与校验-downloads)** · **[常见问题与支持](https://kinson5.github.io/OfficeDocViewer/support.html)** · **[隐私声明](https://kinson5.github.io/OfficeDocViewer/privacy.html)** · **[提交反馈](https://github.com/kinson5/OfficeDocViewer/issues)**
+
+</div>
+
+---
+
+## 📦 下载与校验 (Downloads)
+
+从 [GitHub Releases v1.0.0](https://github.com/kinson5/OfficeDocViewer/releases/tag/v1.0.0) 免费下载 Windows 客户端（基于 Electron 22 LTS IA32 构建，原生兼容 **Windows 7 32位 / 64位** 至 **Windows 11**）：
+
+| 发布类型 | 下载文件 | 体积 | 适用说明 |
+| :--- | :--- | :--- | :--- |
+| **Windows 安装包** | [`OfficeDocViewer-Setup-1.0.0-ia32.exe`](https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-Setup-1.0.0-ia32.exe) | 57 MB | 推荐，支持桌面快捷方式与文件关联，兼容 Win7 ~ Win11 |
+| **Windows 绿色便携版** | [`OfficeDocViewer-1.0.0-ia32-win.zip`](https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-ia32-win.zip) | 78 MB | 免安装，解压即运行 `OfficeDocViewer.exe` |
+| **SHA-256 校验清单** | [`SHA256SUMS.txt`](https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/SHA256SUMS.txt) | 204 B | 校验安装包的完整性和一致性 |
+
+```text
+1266d496100d026972126c1aff09d296d89646f678624eefe0e2416996049d9e  OfficeDocViewer-Setup-1.0.0-ia32.exe
+868883ce48f9fc7fdd917df620664412d6b9fbbdbd31eb06f57e5b10bb5bd33d  OfficeDocViewer-1.0.0-ia32-win.zip
+```
+
+---
+
+## 🖼️ 软件界面预览
+
+| 欢迎页与快捷示例 | OFD 电子发票与签章 | WPS 表格 (`.et`) 多表预览 |
+| :---: | :---: | :---: |
+| ![欢迎页](./docs/assets/preview-welcome.png) | ![OFD发票](./docs/assets/preview-ofd.png) | ![ET表格](./docs/assets/preview-et.png) |
+
+---
+
+## ✨ 核心特性
+
+- **国标 OFD 全能预览**：支持增值税电子发票、国家统一发票监制章、电子签名查看、虚拟化分页渲染、滚动/单页切换、缩放旋转与按需文本复制。
+- **WPS 与 Office 常见格式一体查看**：
+  - 按文件头魔数识别 `.et` / `.xlsx` / `.xls` / `.csv`（支持多工作表切换、合并单元格、自适应列宽与中文 GB18030/UTF-8 自动解码）。
+  - 支持 `.docx` 及基于 OOXML 的 `.wps` 分页排版预览，以及 `.pdf` 内置直接阅读。
+- **旧版私有二进制智能兜底**：
+  - 在 Windows 电脑上遇到纯离线无法解析的旧版私有二进制或加密 `.wps` / `.et` / `.doc` 时，自动调用本机已安装的 WPS / Office COM 组件后台转换后直接在软件内预览；未安装则展示清晰格式说明卡片。
+- **一键另存为 PDF**：OFD、DOCX/WPS、多工作表表格均支持离线渲染导出为标准 PDF，PDF 源文件支持无损直接另存。
+- **极简、离线、低配置友好**：无广告、无弹窗、免登录、零网络追踪；解析引擎采用懒加载，专门针对 32 位及 4GB 以下内存老电脑优化。
+
+---
+
+## 📋 格式支持矩阵
+
+| 格式 | 纯离线支持 | Windows 本机组件兜底 | 另存为 PDF |
+| :--- | :--- | :--- | :--- |
+| `.ofd` | ✅ 完整支持（国标渲染与签章） | — | ✅ 高保真导出 |
+| `.xlsx` / `.xls` / `.csv` | ✅ 完整支持 | — | ✅ 分页导出 |
+| `.et`（WPS 表格） | ✅ OOXML / 标准 BIFF / 混合流 | ✅ 私有二进制自动转换 | ✅ 分页导出 |
+| `.docx` / `.wps`（OOXML） | ✅ 分页排版预览 | ✅ 私有二进制自动转换 | ✅ 分页导出 |
+| `.doc` / 老版私有 `.wps` | ⚠️ 提示与建议卡片 | ✅ 自动转 PDF/DOCX 预览 | ✅（转换后） |
+| `.pdf` | ✅ 内置阅读器直接打开 | — | ✅ 无损直出 |
+
+---
+
+## 🌟 作者更多作品 (More Apps by Kinson Wu)
+
+如果你喜欢这款干净轻快的工具，欢迎了解作者的其它独立软件：
+
+- **[PDFview](https://kinson5.github.io/PDFView/)**（[App Store](https://apps.apple.com/app/id6823856770)）— 智能 PDF 与长图重排阅读器，小屏幕沉浸精读利器。
+- **[ZeroDrop](https://github.com/kinson5/ZeroDrop)** — 免费、免安装、不足 400KB 的跨设备快传工具（局域网阅后即焚 + 光学二维码气隙空投）。
+- **[SnoozeBook](https://apps.apple.com/app/id6829168432)** — 专为睡前闭眼听书与盲操作打造的有声书播放器。
+- **[ElevenSpoken](https://github.com/kinson5/ElevenSpoken)** — macOS 原生轻量全局语音输入工具。
+- **[ZiranFan](https://github.com/kinson5/ZiranFan)** — macOS 免费离线「双拼 + 辅码」输入法。
+
+---
+
+## 📄 许可协议
+
+本仓库为 **办公文档查看器 (OfficeDocViewer)** 官方主页、文档与可执行程序分发仓库。编译后的安装包与便携版软件遵循 [Freeware Binary License](./LICENSE) 免费提供个人及商业使用，源代码不公开。

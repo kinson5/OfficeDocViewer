@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用说明与常见问题 - 办公文档查看器 (OfficeDocViewer)</title>
+    <style>
+        :root {
+            --bg: #F5F5F7;
+            --card-bg: #FFFFFF;
+            --text-main: #1D1D1F;
+            --text-sec: #86868B;
+            --border: rgba(0, 0, 0, 0.08);
+            --accent: #2563EB;
+            --radius-lg: 20px;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #000000;
+                --card-bg: #1C1C1E;
+                --text-main: #F5F5F7;
+                --text-sec: #A1A1A6;
+                --border: rgba(255, 255, 255, 0.12);
+            }
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+        .back-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+        .content-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+        }
+        h1 { font-size: 28px; margin-bottom: 8px; }
+        .subtitle { color: var(--text-sec); font-size: 15px; margin-bottom: 28px; }
+        .faq-item {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-q { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+        .faq-a { font-size: 15px; color: var(--text-sec); }
+        code {
+            background: rgba(128,128,128,0.14);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="./index.html" class="back-link">← 返回办公文档查看器主页</a>
+        <div class="content-card">
+            <h1>使用说明与常见问题 (Support &amp; FAQ)</h1>
+            <p class="subtitle">快速解决安装、老旧系统兼容、WPS 私有格式与 PDF 导出问题</p>
+
+            <div class="faq-item">
+                <div class="faq-q">1. 安装包提示“Windows 已保护你的电脑”怎么办？</div>
+                <div class="faq-a">由于个人独立免费软件未购买昂贵的商业 EV 代码签名证书，Windows SmartScreen 初次运行可能提示未知发布者。请点击弹窗中的 <strong>“更多信息” → “仍要运行”</strong> 即可正常安装，也可从发布页核对 <code>SHA256SUMS.txt</code> 文件哈希。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">2. 支持 Windows 7 32 位和低内存老电脑吗？</div>
+                <div class="faq-a">支持。Windows 发布包基于 Electron 22 LTS（IA32 32 位原生编译）构建，同时兼容 32 位与 64 位 Windows 7 / 8 / 10 / 11。软件会自动识别低内存或核显/无显卡环境，关闭重型后台特效并启用分页按需渲染，大幅降低内存占用。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">3. 为什么有的 .wps 或 .et 文件能直接打开，有的会提示需要本机组件？</div>
+                <div class="faq-a">新版 WPS 生成的部分 <code>.wps</code> / <code>.et</code> 采用标准 OOXML 或兼容 BIFF/混合流结构，软件可以直接纯离线打开；而部分老版本 WPS 私有二进制（OLE2 私有流）或加密文件未公开完整格式规范。如果您的 Windows 电脑装有 WPS 或 Office，软件会自动在后台静默转换并预览；若未安装，建议先在 WPS 中另存为 <code>.docx</code> / <code>.xlsx</code> / <code>.pdf</code> / <code>.ofd</code>。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">4. OFD 发票打开后可以转成 PDF 打印吗？</div>
+                <div class="faq-a">可以。点击顶部工具栏右侧的 <strong>“另存为 PDF”</strong>（或按 <code>Ctrl+S</code>），即可将 OFD（含电子印章）、DOCX/WPS 或表格（支持多工作表）导出为标准 PDF 文件。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">5. 如何反馈 Bug 或提交特定样式兼容问题？</div>
+                <div class="faq-a">欢迎前往 <a href="https://github.com/kinson5/OfficeDocViewer/issues" style="color: var(--accent);">GitHub Issues</a> 提交反馈，附上您的系统版本（如 Win7 32位 / Win11）与脱敏示例文件说明即可。</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
