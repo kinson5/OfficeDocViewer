@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>办公文档查看器 (OfficeDocViewer) - 免费、轻量、纯离线跨格式文档预览与 PDF 转换工具</title>
-    <meta name="description" content="免费、纯离线、兼容 Win7 32位~Win11 的轻量办公文档查看器。支持 OFD 国标版式与电子印章、WPS (.et/.wps)、Office (.docx/.xlsx/.xls/.csv) 与 PDF 预览及一键另存为 PDF。">
+    <title>OfficeDocViewer · 办公文档查看器 v1.0 - 免费纯离线跨格式文档预览工具</title>
+    <link rel="icon" type="image/png" href="./assets/app-icon.png">
+    <meta name="description" content="OfficeDocViewer v1.0 — 免费、纯离线、兼容 Win7 32位~Win11 的轻量办公文档查看器。支持 OFD 国标版式与电子印章、WPS (.et/.wps)、Office (.docx/.xlsx/.xls/.csv) 与 PDF 预览及一键另存为 PDF。">
     <style>
         :root {
             --primary: #2563EB;
             --primary-dark: #1D4ED8;
             --primary-gradient: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
             --accent: #2563EB;
-            --success: #10B981;
             --bg: #F5F5F7;
             --card-bg: #FFFFFF;
             --subtle-bg: #F9FAFB;
@@ -46,22 +46,14 @@
         }
         header {
             text-align: center;
-            padding: 32px 0 24px;
+            padding: 28px 0 24px;
         }
-        .app-icon {
+        .app-icon-img {
             width: 92px;
             height: 92px;
             border-radius: 22px;
-            background: var(--primary-gradient);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 28px;
-            font-weight: 800;
-            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.32);
-            margin-bottom: 18px;
-            letter-spacing: 0.5px;
+            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+            margin-bottom: 16px;
         }
         h1 {
             font-size: 36px;
@@ -79,20 +71,35 @@
             border-radius: 999px;
             font-weight: 600;
             font-size: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
+        .meta-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 16px;
+            font-size: 13.5px;
+            color: var(--text-sec);
+            margin-bottom: 18px;
+        }
+        .meta-strip a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .meta-strip a:hover { text-decoration: underline; }
         .subtitle {
-            font-size: 18px;
+            font-size: 17.5px;
             color: var(--text-sec);
             max-width: 720px;
-            margin: 0 auto 28px;
+            margin: 0 auto 26px;
         }
         .nav-links {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 12px;
-            margin-bottom: 44px;
+            margin-bottom: 36px;
         }
         .btn {
             display: inline-flex;
@@ -104,7 +111,7 @@
             font-size: 15px;
             font-weight: 600;
             text-decoration: none;
-            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+            transition: transform 0.15s ease;
         }
         .btn:hover { transform: translateY(-1px); }
         .btn-primary {
@@ -117,16 +124,86 @@
             color: var(--text-main);
             border: 1px solid var(--border);
         }
+
+        /* PDFview Promo Banner */
+        .promo-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: linear-gradient(135deg, rgba(224, 56, 56, 0.1) 0%, rgba(37, 99, 235, 0.09) 100%);
+            border: 1px solid rgba(224, 56, 56, 0.3);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            text-decoration: none;
+            color: inherit;
+            margin-bottom: 24px;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .promo-banner:hover {
+            transform: translateY(-2px);
+            border-color: rgba(224, 56, 56, 0.65);
+        }
+        .promo-banner-left {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .promo-banner-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .promo-badge {
+            background: linear-gradient(135deg, #FF453A 0%, #D70015 100%);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 7px;
+        }
+        .promo-tag {
+            font-size: 13px;
+            color: var(--text-sec);
+            font-weight: 500;
+        }
+        .promo-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .promo-desc {
+            font-size: 14px;
+            color: var(--text-sec);
+        }
+        .promo-qr-box {
+            flex-shrink: 0;
+            background: #FFFFFF;
+            padding: 7px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            text-align: center;
+        }
+        .promo-qr-box img {
+            width: 88px;
+            height: 88px;
+            display: block;
+        }
+        @media (max-width: 640px) {
+            .promo-banner { flex-direction: column; text-align: center; }
+            .promo-banner-top { justify-content: center; }
+        }
+
         .section-title {
             font-size: 24px;
             font-weight: 700;
-            margin: 48px 0 18px;
+            margin: 44px 0 16px;
             letter-spacing: -0.3px;
         }
         .section-desc {
             font-size: 15px;
             color: var(--text-sec);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         /* Preview Gallery */
@@ -134,7 +211,7 @@
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         .preview-tab {
             padding: 8px 16px;
@@ -165,9 +242,7 @@
             border-radius: 10px;
             display: none;
         }
-        .preview-frame img.active {
-            display: block;
-        }
+        .preview-frame img.active { display: block; }
         .preview-caption {
             margin-top: 10px;
             font-size: 13px;
@@ -175,7 +250,6 @@
             text-align: center;
         }
 
-        /* Feature Grid */
         .grid-3 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -187,44 +261,23 @@
             border-radius: var(--radius-md);
             padding: 22px;
         }
-        .card-icon {
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-        .card h3 {
-            font-size: 17px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        .card p {
-            font-size: 14px;
-            color: var(--text-sec);
-            line-height: 1.6;
-        }
+        .card-icon { font-size: 24px; margin-bottom: 10px; }
+        .card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+        .card p { font-size: 14px; color: var(--text-sec); line-height: 1.6; }
 
-        /* Tables */
         .table-card {
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
             overflow-x: auto;
         }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-        }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
         th, td {
             padding: 14px 16px;
             text-align: left;
             border-bottom: 1px solid var(--border);
         }
-        th {
-            background: var(--subtle-bg);
-            font-weight: 600;
-            color: var(--text-main);
-            white-space: nowrap;
-        }
+        th { background: var(--subtle-bg); font-weight: 600; white-space: nowrap; }
         tr:last-child td { border-bottom: none; }
         code {
             background: rgba(128, 128, 128, 0.14);
@@ -233,14 +286,9 @@
             font-size: 12.5px;
             word-break: break-all;
         }
-        .dl-link {
-            color: var(--primary);
-            font-weight: 600;
-            text-decoration: none;
-        }
+        .dl-link { color: var(--primary); font-weight: 600; text-decoration: none; }
         .dl-link:hover { text-decoration: underline; }
 
-        /* More Apps Showcase */
         .apps-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -258,20 +306,14 @@
             color: inherit;
             transition: transform 0.15s ease, border-color 0.15s ease;
         }
-        .app-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--primary);
-        }
+        .app-card:hover { transform: translateY(-2px); border-color: var(--primary); }
         .app-card-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin-bottom: 8px;
         }
-        .app-card-title {
-            font-size: 16px;
-            font-weight: 700;
-        }
+        .app-card-title { font-size: 16px; font-weight: 700; }
         .app-tag {
             font-size: 11px;
             font-weight: 600;
@@ -280,16 +322,8 @@
             background: rgba(37, 99, 235, 0.12);
             color: #3B82F6;
         }
-        .app-card p {
-            font-size: 13.5px;
-            color: var(--text-sec);
-            margin-bottom: 12px;
-        }
-        .app-card-cta {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--primary);
-        }
+        .app-card p { font-size: 13.5px; color: var(--text-sec); margin-bottom: 12px; }
+        .app-card-cta { font-size: 13px; font-weight: 600; color: var(--primary); }
 
         footer {
             margin-top: 64px;
@@ -306,43 +340,61 @@
             gap: 18px;
             margin-bottom: 10px;
         }
-        .footer-links a {
-            color: var(--text-sec);
-            text-decoration: none;
-        }
-        .footer-links a:hover {
-            color: var(--primary);
-            text-decoration: underline;
-        }
+        .footer-links a { color: var(--text-sec); text-decoration: none; }
+        .footer-links a:hover { color: var(--primary); text-decoration: underline; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <div class="app-icon">OFD</div>
-            <div class="slogan-badge">免费软件 · 纯本地离线 · 无广告零追踪 · 兼容 Win7 32位</div>
-            <h1>办公文档查看器 · OfficeDocViewer</h1>
+            <img src="./assets/app-icon.png" class="app-icon-img" alt="OfficeDocViewer Logo">
+            <div><span class="slogan-badge">免费软件 · 纯本地离线 · 无广告零追踪 · 兼容 Win7 32位</span></div>
+            <h1>OfficeDocViewer · 办公文档查看器</h1>
+            <div class="meta-strip">
+                <span>版本：<strong>1.0</strong></span>
+                <span>·</span>
+                <span>作者：<strong>Qinxuan Wu</strong></span>
+                <span>·</span>
+                <span>项目主页：<a href="https://github.com/kinson5/OfficeDocViewer">GitHub</a></span>
+                <span>·</span>
+                <span>反馈邮箱：<a href="mailto:hi1000@139.com">hi1000@139.com</a></span>
+            </div>
             <p class="subtitle">
-                专为快速阅览与转换打造的轻量桌面端文档查看器。无需登录、不弹广告、低配老电脑秒开，原生支持国标 <strong>OFD 发票公文</strong>、<strong>WPS (.et/.wps)</strong>、<strong>Office (.docx/.xlsx/.xls/.csv)</strong> 与 <strong>PDF</strong>。
+                专为快速阅览与转换打造的轻量桌面端文档查看器。无需登录、低配老电脑秒开，原生支持国标 <strong>OFD 发票公文</strong>、<strong>WPS (.et/.wps)</strong>、<strong>Office (.docx/.xlsx/.xls/.csv)</strong> 与 <strong>PDF</strong>。
             </p>
             <div class="nav-links">
-                <a class="btn btn-primary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-Setup-1.0.0-ia32.exe">下载 Windows 安装包 (v1.0.0)</a>
+                <a class="btn btn-primary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-Setup-1.0.0-ia32.exe">下载 Windows 安装包 (v1.0)</a>
                 <a class="btn btn-secondary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-ia32-win.zip">便携绿色版 ZIP</a>
-                <a class="btn btn-secondary" href="https://github.com/kinson5/OfficeDocViewer">GitHub 发布页 / 反馈</a>
+                <a class="btn btn-secondary" href="https://github.com/kinson5/OfficeDocViewer">GitHub 项目主页</a>
             </div>
         </header>
 
+        <!-- Author App Promo Banner -->
+        <a class="promo-banner" href="https://apps.apple.com/app/id6823856770">
+            <div class="promo-banner-left">
+                <div class="promo-banner-top">
+                    <span class="promo-badge">PDFview</span>
+                    <span class="promo-tag">作者推荐手机端 App · 点击或扫码前往 App Store</span>
+                </div>
+                <div class="promo-title">小屏幕也能看大PDF</div>
+                <div class="promo-desc">纯本地智能切片重排，手机/小屏阅读大体积 PDF、扫描件与长图的随身利器（点击跳转下载页面）</div>
+            </div>
+            <div class="promo-qr-box">
+                <img src="./assets/pdfview-qr.png" alt="扫码下载 PDFview">
+            </div>
+        </a>
+
         <h2 class="section-title">界面预览</h2>
         <div class="preview-tabs">
-            <button class="preview-tab active" data-target="shot-welcome" data-caption="启动欢迎页：支持拖拽打开与 6 套内置样例一键体验，极简轻量">欢迎页与多格式入口</button>
+            <button class="preview-tab active" data-target="shot-welcome" data-caption="启动欢迎页：简洁展示版本与作者信息、内置示例及 PDFview 手机端扫码入口">欢迎页与多格式入口</button>
             <button class="preview-tab" data-target="shot-ofd" data-caption="OFD 增值税电子发票渲染：完整解析发票监制章、电子签章与国标矢量排版">OFD 电子发票与签章</button>
             <button class="preview-tab" data-target="shot-et" data-caption="WPS 表格 (.et) / Excel 视图：多工作表切换、合并单元格、缩放与一键导出 PDF">WPS 表格 (.et) 多表预览</button>
         </div>
         <div class="preview-frame">
-            <img id="shot-welcome" class="active" src="./assets/preview-welcome.png" alt="办公文档查看器欢迎界面">
+            <img id="shot-welcome" class="active" src="./assets/preview-welcome.png" alt="OfficeDocViewer 欢迎界面">
             <img id="shot-ofd" src="./assets/preview-ofd.png" alt="OFD 增值税电子发票与签章预览">
             <img id="shot-et" src="./assets/preview-et.png" alt="WPS 表格 .et 多工作表预览">
-            <div id="preview-caption" class="preview-caption">启动欢迎页：支持拖拽打开与 6 套内置样例一键体验，极简轻量</div>
+            <div id="preview-caption" class="preview-caption">启动欢迎页：简洁展示版本与作者信息、内置示例及 PDFview 手机端扫码入口</div>
         </div>
 
         <h2 class="section-title">为什么选择它？</h2>
@@ -431,7 +483,7 @@
             </table>
         </div>
 
-        <h2 class="section-title" id="downloads">下载与文件校验 (v1.0.0)</h2>
+        <h2 class="section-title" id="downloads">下载与文件校验 (v1.0)</h2>
         <p class="section-desc">所有发布文件均托管于 <a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/tag/v1.0.0">GitHub Releases v1.0.0</a>，32 位安装包同时兼容 Windows 7 / 8 / 10 / 11（32位与64位系统）。</p>
         <div class="table-card">
             <table>
@@ -448,13 +500,13 @@
                         <td>Windows 标准安装版</td>
                         <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-Setup-1.0.0-ia32.exe">OfficeDocViewer-Setup-1.0.0-ia32.exe</a></td>
                         <td>57 MB</td>
-                        <td><code>1266d496100d026972126c1aff09d296d89646f678624eefe0e2416996049d9e</code></td>
+                        <td><code>5dbde78c984f00b4032f1bcda63d3a2f9877db23d3dfb184a8986118a9c1594d</code></td>
                     </tr>
                     <tr>
                         <td>Windows 绿色便携版</td>
                         <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-ia32-win.zip">OfficeDocViewer-1.0.0-ia32-win.zip</a></td>
                         <td>78 MB</td>
-                        <td><code>868883ce48f9fc7fdd917df620664412d6b9fbbdbd31eb06f57e5b10bb5bd33d</code></td>
+                        <td><code>ff0c861c1ae65a7281ac34297d2d729ec47db2f981cee97cdc9baebedc6a906a</code></td>
                     </tr>
                     <tr>
                         <td>校验文件</td>
@@ -466,18 +518,18 @@
             </table>
         </div>
 
-        <h2 class="section-title">作者更多作品 (More Apps by Kinson Wu)</h2>
-        <p class="section-desc">如果您喜欢这款轻量干净的工具，也欢迎了解作者开发的其他效率与阅读应用：</p>
+        <h2 class="section-title">作者更多作品 (More Apps by Qinxuan Wu)</h2>
+        <p class="section-desc">如果您觉得这款免费工具好用，也欢迎了解作者开发的其他效率与阅读应用：</p>
         <div class="apps-grid">
-            <a class="app-card" href="https://kinson5.github.io/PDFView/">
+            <a class="app-card" href="https://apps.apple.com/app/id6823856770">
                 <div>
                     <div class="app-card-head">
                         <span class="app-card-title">PDFview</span>
-                        <span class="app-tag">iOS / macOS</span>
+                        <span class="app-tag">App Store</span>
                     </div>
-                    <p>智能 PDF 与长图重排阅读器。纯本地算法切片重排、相机切边纠偏、拟真纸质排版，小屏幕沉浸精读利器。</p>
+                    <p><strong>小屏幕也能看大PDF。</strong>纯本地智能切片重排、相机切边纠偏、拟真纸质排版，小屏幕沉浸精读利器。</p>
                 </div>
-                <span class="app-card-cta">访问主页 →</span>
+                <span class="app-card-cta">前往下载 →</span>
             </a>
             <a class="app-card" href="https://github.com/kinson5/ZeroDrop">
                 <div>
@@ -525,11 +577,11 @@
             <div class="footer-links">
                 <a href="./support.html">使用说明与常见问题</a>
                 <a href="./privacy.html">隐私声明</a>
-                <a href="https://github.com/kinson5/OfficeDocViewer">GitHub 仓库</a>
+                <a href="https://github.com/kinson5/OfficeDocViewer">GitHub 项目主页</a>
                 <a href="https://github.com/kinson5/OfficeDocViewer/issues">提交问题反馈</a>
-                <a href="https://github.com/kinson5">作者 GitHub 主页</a>
+                <a href="mailto:hi1000@139.com">反馈邮箱：hi1000@139.com</a>
             </div>
-            <div>Copyright © 2026 Kinson Wu · OfficeDocViewer (办公文档查看器)</div>
+            <div>Copyright © 2026 Qinxuan Wu · OfficeDocViewer v1.0</div>
         </footer>
     </div>
 
