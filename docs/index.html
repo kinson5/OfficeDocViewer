@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OfficeDocViewer · 办公文档查看器 v1.0 - 免费纯离线跨格式文档预览工具</title>
+    <title>OfficeDocViewer · 办公文档查看器 v1.0.1 - 免费纯离线跨格式文档预览工具</title>
     <link rel="icon" type="image/png" href="./assets/app-icon.png">
-    <meta name="description" content="OfficeDocViewer v1.0 — 免费、纯离线、兼容 Win7 32位~Win11 的轻量办公文档查看器。支持 OFD 国标版式与电子印章、WPS (.et/.wps)、Office (.docx/.xlsx/.xls/.csv) 与 PDF 预览及一键另存为 PDF。">
+    <meta name="description" content="OfficeDocViewer v1.0.1 — 免费、纯离线、兼容 Win7 32位~Win11 的轻量办公文档查看器。支持 OFD 国标版式与电子印章、WPS (.et/.wps)、Office (.docx/.xlsx/.xls/.csv) 与 PDF 预览及一键另存为 PDF。">
     <style>
         :root {
             --primary: #2563EB;
@@ -351,7 +351,7 @@
             <div><span class="slogan-badge">免费软件 · 纯本地离线 · Windows (Win7 32位~Win11) &amp; macOS (Apple Silicon + Intel)</span></div>
             <h1>OfficeDocViewer · 办公文档查看器</h1>
             <div class="meta-strip">
-                <span>版本：<strong>1.0</strong></span>
+                <span>版本：<strong>1.0.1</strong></span>
                 <span>·</span>
                 <span>作者：<strong>Qinxuan Wu</strong></span>
                 <span>·</span>
@@ -363,9 +363,10 @@
                 专为快速阅览与转换打造的跨平台轻量文档查看器。无需登录、低配老电脑秒开，原生支持国标 <strong>OFD 发票公文</strong>、<strong>WPS (.et/.wps)</strong>、<strong>Office (.docx/.xlsx/.xls/.csv)</strong> 与 <strong>PDF</strong>。
             </p>
             <div class="nav-links">
-                <a class="btn btn-primary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-Setup-1.0.0-ia32.exe">下载 Windows 安装包</a>
+                <a class="btn btn-primary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.1/OfficeDocViewer-Setup-1.0.1-x64.exe">下载 Windows 64位 (v1.0.1)</a>
+                <a class="btn btn-secondary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.1/OfficeDocViewer-Setup-1.0.1-ia32.exe">Windows 32位 / Win7</a>
                 <a class="btn btn-primary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-mac-arm64.dmg">下载 macOS (M芯片)</a>
-                <a class="btn btn-secondary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-mac-x64.dmg">下载 macOS (Intel)</a>
+                <a class="btn btn-secondary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-mac-x64.dmg">macOS (Intel)</a>
                 <a class="btn btn-secondary" href="#downloads">全部版本与校验</a>
             </div>
         </header>
@@ -418,7 +419,7 @@
             <div class="card">
                 <div class="card-icon">⚡</div>
                 <h3>Win7 32位与低配机友好</h3>
-                <p>基于 Electron 22 LTS IA32 打包，表格与文档解析库全量按需懒加载。自动识别 32 位及 4GB 以下内存设备并启用低内存节流模式。</p>
+                <p>提供现代 64 位（x64 硬件加速）与 32 位（ia32 兼容 Win7）双版本。OFD 与 Office 解析引擎全量按需懒加载，启用 V8 字节码缓存与并行文件预读，启动更快、内存更省。</p>
             </div>
             <div class="card">
                 <div class="card-icon">🛡️</div>
@@ -484,8 +485,8 @@
             </table>
         </div>
 
-        <h2 class="section-title" id="downloads">下载与文件校验 (v1.0)</h2>
-        <p class="section-desc">所有发布文件均托管于 <a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/tag/v1.0.0">GitHub Releases v1.0.0</a>，支持 Windows 7~11（32/64位通用）与 macOS（Apple Silicon M1–M4 / Intel）。</p>
+        <h2 class="section-title" id="downloads">下载与文件校验 (v1.0.1)</h2>
+        <p class="section-desc">Windows 启动优化版已更新至 <a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/tag/v1.0.1">GitHub Releases v1.0.1</a>（64 位推荐 Win10/11，32 位兼容 Win7）；macOS 版本托管于 <a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/tag/v1.0.0">v1.0.0</a>。</p>
         <div class="table-card">
             <table>
                 <thead>
@@ -498,34 +499,46 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Windows 标准安装版</td>
-                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-Setup-1.0.0-ia32.exe">OfficeDocViewer-Setup-1.0.0-ia32.exe</a></td>
+                        <td>Windows 64位标准安装版（推荐）</td>
+                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.1/OfficeDocViewer-Setup-1.0.1-x64.exe">OfficeDocViewer-Setup-1.0.1-x64.exe</a></td>
+                        <td>61 MB</td>
+                        <td><code>66187b0ff4dadfb8753e35714efe305eead2ddadf146c1be9a0d31dc092dccb5</code></td>
+                    </tr>
+                    <tr>
+                        <td>Windows 64位绿色便携版</td>
+                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.1/OfficeDocViewer-1.0.1-x64-win.zip">OfficeDocViewer-1.0.1-x64-win.zip</a></td>
+                        <td>83 MB</td>
+                        <td><code>651a88b745d9b3b0ca99b9e1483b6c74fbf89705d8bdbdf68c1ad9b54dd1d76e</code></td>
+                    </tr>
+                    <tr>
+                        <td>Windows 32位标准安装版（Win7 兼容）</td>
+                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.1/OfficeDocViewer-Setup-1.0.1-ia32.exe">OfficeDocViewer-Setup-1.0.1-ia32.exe</a></td>
                         <td>57 MB</td>
-                        <td><code>2a734defcbee6ddfd484676190ea47867eab1f700dd06de4fb27228ea39fe1cc</code></td>
+                        <td><code>2737913c941438d7f6baadcf19a86b1542b5d38b0b2dda90c9925526f78beb89</code></td>
                     </tr>
                     <tr>
-                        <td>Windows 绿色便携版</td>
-                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-ia32-win.zip">OfficeDocViewer-1.0.0-ia32-win.zip</a></td>
+                        <td>Windows 32位绿色便携版（Win7 兼容）</td>
+                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.1/OfficeDocViewer-1.0.1-ia32-win.zip">OfficeDocViewer-1.0.1-ia32-win.zip</a></td>
                         <td>78 MB</td>
-                        <td><code>ac3c505c8f53095cb6c9cf76b86f8b04405c5d68d4c95c1d718c54e3b861f91f</code></td>
+                        <td><code>9413a58d8a2b38675b5719b75b505bbebaa0c5703f3127c8c7b092bbbf41d957</code></td>
                     </tr>
                     <tr>
-                        <td>macOS（Apple Silicon M1–M4）</td>
+                        <td>macOS（Apple Silicon M1–M4 · v1.0.0）</td>
                         <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-mac-arm64.dmg">OfficeDocViewer-1.0.0-mac-arm64.dmg</a></td>
                         <td>103 MB</td>
                         <td><code>e3f056ac65facb587e535a7b0dfacc839b4d1a487d83a8d06bec5654e40633a3</code></td>
                     </tr>
                     <tr>
-                        <td>macOS（Intel x64）</td>
+                        <td>macOS（Intel x64 · v1.0.0）</td>
                         <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-mac-x64.dmg">OfficeDocViewer-1.0.0-mac-x64.dmg</a></td>
                         <td>106 MB</td>
                         <td><code>c0b71a7fa283873e07cb9220e6ccf0eaae1efea1b07099f1caaffe9ec310cbf2</code></td>
                     </tr>
                     <tr>
-                        <td>校验文件</td>
-                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/SHA256SUMS.txt">SHA256SUMS.txt</a></td>
-                        <td>445 B</td>
-                        <td>可用于命令行核对下载完整性</td>
+                        <td>校验文件 (Windows v1.0.1)</td>
+                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.1/SHA256SUMS.txt">SHA256SUMS.txt</a></td>
+                        <td>406 B</td>
+                        <td>可用于命令行核对 Windows v1.0.1 下载完整性</td>
                     </tr>
                 </tbody>
             </table>
@@ -594,7 +607,7 @@
                 <a href="https://github.com/kinson5/OfficeDocViewer/issues">提交问题反馈</a>
                 <a href="mailto:hi1000@139.com">反馈邮箱：hi1000@139.com</a>
             </div>
-            <div>Copyright © 2026 Qinxuan Wu · OfficeDocViewer v1.0</div>
+            <div>Copyright © 2026 Qinxuan Wu · OfficeDocViewer v1.0.1</div>
         </footer>
     </div>
 

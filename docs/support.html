@@ -49,7 +49,7 @@
         <a href="./index.html" class="back-link">← 返回 OfficeDocViewer 主页</a>
         <div class="content-card">
             <h1>使用说明与常见问题 (Support &amp; FAQ)</h1>
-            <p class="subtitle">OfficeDocViewer v1.0 · 作者：Qinxuan Wu · 反馈邮箱：<a href="mailto:hi1000@139.com" style="color: var(--accent);">hi1000@139.com</a></p>
+            <p class="subtitle">OfficeDocViewer v1.0.1 · 作者：Qinxuan Wu · 反馈邮箱：<a href="mailto:hi1000@139.com" style="color: var(--accent);">hi1000@139.com</a></p>
 
             <div class="faq-item">
                 <div class="faq-q">1. 安装包提示“Windows 已保护你的电脑”怎么办？</div>
@@ -58,7 +58,7 @@
 
             <div class="faq-item">
                 <div class="faq-q">2. 支持 Windows 7 32 位和低内存老电脑吗？</div>
-                <div class="faq-a">支持。Windows 发布包基于 Electron 22 LTS（IA32 32 位原生编译）构建，同时兼容 32 位与 64 位 Windows 7 / 8 / 10 / 11。软件会自动识别低内存或核显/无显卡环境，关闭重型后台特效并启用分页按需渲染，大幅降低内存占用。</div>
+                <div class="faq-a">支持。Windows 发布包基于 Electron 22 LTS 构建，同时提供 <strong>64 位版（<code>x64</code>，推荐 Win10/Win11，启动更快并启用硬件加速）</strong> 与 <strong>32 位版（<code>ia32</code>，兼容 Windows 7 32 位及老旧设备）</strong>。软件采用 OFD/Office 解析引擎按需懒加载、V8 字节码缓存与并行文件预读技术，并在低内存或核显/无显卡环境下自动启用节流模式，兼顾启动速度与内存占用。</div>
             </div>
 
             <div class="faq-item">
