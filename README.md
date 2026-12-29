@@ -20,7 +20,7 @@
 
 ---
 
-## 📱 推荐 App：PDFview — 小屏幕也能看大PDF
+## 📱 推荐 App：PDFview & ZeroDrop
 
 <table>
   <tr>
@@ -32,6 +32,18 @@
     <td width="130" align="center">
       <a href="https://apps.apple.com/app/id6823856770">
         <img src="./docs/assets/pdfview-qr.png" width="110" height="110" alt="扫码下载 PDFview">
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3><a href="https://apps.apple.com/app/id6843983664">ZeroDrop — 同一个WIFI就能跨平台传送文件</a></h3>
+      <p>免费免登录、局域网跨设备极速互传，手机与电脑同一 Wi-Fi 下轻松无缝传文件。</p>
+      <p>👉 <a href="https://apps.apple.com/app/id6843983664">点击前往 App Store 下载页面</a>，或使用手机扫描右侧二维码直接安装。</p>
+    </td>
+    <td width="130" align="center">
+      <a href="https://apps.apple.com/app/id6843983664">
+        <img src="./docs/assets/zerodrop-qr.png" width="110" height="110" alt="扫码下载 ZeroDrop">
       </a>
     </td>
   </tr>

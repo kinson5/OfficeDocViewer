@@ -125,8 +125,16 @@
             border: 1px solid var(--border);
         }
 
-        /* PDFview Promo Banner */
+        /* Dual-App Promo Carousel (PDFview + ZeroDrop) */
+        .promo-carousel {
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
         .promo-banner {
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -137,12 +145,27 @@
             padding: 20px 24px;
             text-decoration: none;
             color: inherit;
-            margin-bottom: 24px;
             transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .promo-slide { display: none; }
+        .promo-slide.active {
+            display: flex;
+            animation: promoFadeIn 0.25s ease;
+        }
+        @keyframes promoFadeIn {
+            from { opacity: 0; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .promo-banner:hover {
             transform: translateY(-2px);
             border-color: rgba(224, 56, 56, 0.65);
+        }
+        .promo-banner.promo-zerodrop {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(37, 99, 235, 0.09) 100%);
+            border-color: rgba(14, 165, 233, 0.36);
+        }
+        .promo-banner.promo-zerodrop:hover {
+            border-color: rgba(14, 165, 233, 0.72);
         }
         .promo-banner-left {
             display: flex;
@@ -162,6 +185,30 @@
             font-weight: 700;
             padding: 3px 10px;
             border-radius: 7px;
+        }
+        .promo-badge.promo-badge-zerodrop {
+            background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%);
+        }
+        .promo-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+        .promo-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            border: none;
+            padding: 0;
+            background: rgba(128, 128, 128, 0.35);
+            cursor: pointer;
+            transition: width 0.2s ease, background-color 0.2s ease;
+        }
+        .promo-dot:hover { background: rgba(128, 128, 128, 0.6); }
+        .promo-dot.active {
+            width: 22px;
+            background: var(--primary);
         }
         .promo-tag {
             font-size: 13px;
@@ -190,7 +237,7 @@
             display: block;
         }
         @media (max-width: 640px) {
-            .promo-banner { flex-direction: column; text-align: center; }
+            .promo-banner.promo-slide.active { flex-direction: column; text-align: center; }
             .promo-banner-top { justify-content: center; }
         }
 
@@ -419,20 +466,41 @@
             </div>
         </header>
 
-        <!-- Author App Promo Banner -->
-        <a class="promo-banner" href="https://apps.apple.com/app/id6823856770">
-            <div class="promo-banner-left">
-                <div class="promo-banner-top">
-                    <span class="promo-badge">PDFview</span>
-                    <span class="promo-tag">作者推荐手机端 App · 点击或扫码前往 App Store</span>
+        <!-- Author App Promo Carousel (PDFview <-> ZeroDrop) -->
+        <div id="promo-carousel" class="promo-carousel">
+            <a class="promo-banner promo-slide active" data-promo-index="0" href="https://apps.apple.com/app/id6823856770">
+                <div class="promo-banner-left">
+                    <div class="promo-banner-top">
+                        <span class="promo-badge">PDFview</span>
+                        <span class="promo-tag">作者推荐手机端 App · 点击或扫码前往 App Store</span>
+                    </div>
+                    <div class="promo-title">小屏幕也能看大PDF</div>
+                    <div class="promo-desc">纯本地智能切片重排，手机/小屏阅读大体积 PDF、扫描件与长图的随身利器（点击跳转下载页面）</div>
                 </div>
-                <div class="promo-title">小屏幕也能看大PDF</div>
-                <div class="promo-desc">纯本地智能切片重排，手机/小屏阅读大体积 PDF、扫描件与长图的随身利器（点击跳转下载页面）</div>
+                <div class="promo-qr-box">
+                    <img src="./assets/pdfview-qr.png" alt="扫码下载 PDFview">
+                </div>
+            </a>
+
+            <a class="promo-banner promo-slide promo-zerodrop" data-promo-index="1" href="https://apps.apple.com/app/id6843983664">
+                <div class="promo-banner-left">
+                    <div class="promo-banner-top">
+                        <span class="promo-badge promo-badge-zerodrop">ZeroDrop</span>
+                        <span class="promo-tag">作者推荐跨平台快传 · 点击或扫码前往 App Store</span>
+                    </div>
+                    <div class="promo-title">同一个WIFI就能跨平台传送文件</div>
+                    <div class="promo-desc">免费免登录、局域网跨设备极速互传，手机与电脑同一 Wi-Fi 下轻松无缝传文件（点击跳转下载页面）</div>
+                </div>
+                <div class="promo-qr-box">
+                    <img src="./assets/zerodrop-qr.png" alt="扫码下载 ZeroDrop">
+                </div>
+            </a>
+
+            <div class="promo-dots" role="tablist" aria-label="推荐应用切换">
+                <button type="button" class="promo-dot active" data-promo-target="0" aria-label="PDFview" aria-selected="true" title="PDFview"></button>
+                <button type="button" class="promo-dot" data-promo-target="1" aria-label="ZeroDrop" aria-selected="false" title="ZeroDrop"></button>
             </div>
-            <div class="promo-qr-box">
-                <img src="./assets/pdfview-qr.png" alt="扫码下载 PDFview">
-            </div>
-        </a>
+        </div>
 
         <h2 class="section-title">界面预览</h2>
         <div class="preview-tabs">
@@ -725,6 +793,58 @@
                 if (caption) caption.textContent = tab.getAttribute('data-caption') || '';
             });
         });
+
+        // Dual-App Promo Carousel (PDFview <-> ZeroDrop)
+        (function () {
+            const carousel = document.getElementById('promo-carousel');
+            if (!carousel) return;
+            const slides = Array.from(carousel.querySelectorAll('.promo-slide'));
+            const dots = Array.from(carousel.querySelectorAll('.promo-dot'));
+            let activeIdx = 0;
+            let paused = false;
+            let timer = null;
+
+            function showSlide(nextIdx) {
+                if (!slides.length) return;
+                activeIdx = (nextIdx + slides.length) % slides.length;
+                slides.forEach((slide, idx) => slide.classList.toggle('active', idx === activeIdx));
+                dots.forEach((dot, idx) => {
+                    const isCurrent = idx === activeIdx;
+                    dot.classList.toggle('active', isCurrent);
+                    dot.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+                });
+            }
+
+            function restartTimer() {
+                if (timer) clearInterval(timer);
+                timer = setInterval(() => {
+                    if (document.hidden || paused) return;
+                    showSlide(activeIdx + 1);
+                }, 5000);
+            }
+
+            dots.forEach((dot) => {
+                dot.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = parseInt(dot.getAttribute('data-promo-target'), 10);
+                    if (!isNaN(target)) {
+                        showSlide(target);
+                        restartTimer();
+                    }
+                });
+            });
+
+            carousel.addEventListener('mouseenter', () => { paused = true; });
+            carousel.addEventListener('mouseleave', () => { paused = false; });
+            carousel.addEventListener('focusin', () => { paused = true; });
+            carousel.addEventListener('focusout', (e) => {
+                if (!carousel.contains(e.relatedTarget)) {
+                    paused = false;
+                }
+            });
+
+            restartTimer();
+        })();
     </script>
 </body>
 </html>
