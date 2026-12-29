@@ -49,7 +49,7 @@
         <a href="./index.html" class="back-link">← 返回 OfficeDocViewer 主页</a>
         <div class="content-card">
             <h1>使用说明与常见问题 (Support &amp; FAQ)</h1>
-            <p class="subtitle">OfficeDocViewer v1.0.2 · 作者：Qinxuan Wu · 反馈邮箱：<a href="mailto:hi1000@139.com" style="color: var(--accent);">hi1000@139.com</a></p>
+            <p class="subtitle">OfficeDocViewer v1.0.3 · 作者：Qinxuan Wu · 反馈邮箱：<a href="mailto:hi1000@139.com" style="color: var(--accent);">hi1000@139.com</a> · <a href="https://github.com/kinson5/OfficeDocViewer/blob/main/CHANGELOG.md" style="color: var(--accent);">更新日志</a></p>
 
             <div class="faq-item">
                 <div class="faq-q">1. 安装包提示“Windows 已保护你的电脑”怎么办？</div>
@@ -62,22 +62,32 @@
             </div>
 
             <div class="faq-item">
-                <div class="faq-q">3. 为什么有的 .wps 或 .et 文件能直接打开，有的会提示需要本机组件？</div>
-                <div class="faq-a">新版 WPS 生成的部分 <code>.wps</code> / <code>.et</code> 采用标准 OOXML 或兼容 BIFF/混合流结构，软件可以直接纯离线打开；而部分老版本 WPS 私有二进制（OLE2 私有流）或加密文件未公开完整格式规范。如果您的 Windows 电脑装有 WPS 或 Office，软件会自动在后台静默转换并预览；若未安装，建议先在 WPS 中另存为 <code>.docx</code> / <code>.xlsx</code> / <code>.pdf</code> / <code>.ofd</code>。</div>
+                <div class="faq-q">3. 为什么有的 .wps / .doc / .et 文件能秒开，有的会调用本机组件？</div>
+                <div class="faq-a">从 <strong>v1.0.3</strong> 起，软件内置了纯 JS 离线解析引擎：新版 OOXML 结构的 <code>.wps</code> / <code>.et</code> 及标准 MS-DOC <code>.doc</code>（含段落、表格与域代码过滤）均可毫秒级离线直开；遇到加密文件或复杂排版需求时，点击页面顶部 <strong>“本机组件高保真预览”</strong> 即可切换至 Windows 本机 WPS/Office 转换（也可在菜单「文件 → 旧版 .doc / .wps 打开方式」修改默认策略）。新版后台采用常驻复用 COM 实例与会话缓存，连续浏览无需重复冷启动；若未安装本机组件，建议在 WPS 中另存为 <code>.docx</code> / <code>.xlsx</code> / <code>.pdf</code> / <code>.ofd</code>。</div>
             </div>
 
             <div class="faq-item">
-                <div class="faq-q">4. OFD 发票打开后可以转成 PDF 打印吗？</div>
-                <div class="faq-a">可以。点击顶部工具栏右侧的 <strong>“另存为 PDF”</strong>（或按 <code>Ctrl+S</code>），即可将 OFD（含电子印章）、DOCX/WPS 或表格（支持多工作表）导出为标准 PDF 文件。</div>
+                <div class="faq-q">4. 如何把窗口缩得很小并直接拖放文件？拖到 PDF 文本区也能生效吗？</div>
+                <div class="faq-a">可以。v1.0.3 已将窗口最小尺寸降至 <strong><code>380 × 400</code></strong>（低于常见屏幕宽度的 1/3），并会自动记忆上次调整的窗口大小与位置；窄屏下顶部工具栏会自动收拢低频按钮至右侧 <strong><code>⋯</code> 更多菜单</strong>，侧边栏自动折叠为浮层。同时重构了全局拖放机制，并在 PDF/转换预览区域加入透明捕获层，将文件直接拖入已打开文档的正文文本区即可无缝切换新文件。</div>
             </div>
 
             <div class="faq-item">
-                <div class="faq-q">5. macOS 首次打开提示“无法验证开发者”或“已损坏”怎么办？</div>
-                <div class="faq-a">由于免费开源/独立分发的 macOS 版未经过 Apple 公证（Notarization），首次从浏览器下载打开时可能被 Gatekeeper 拦截。请打开 <strong>「系统设置 → 隐私与安全性」</strong> 点击 <strong>“仍要打开”</strong>；或将软件拖入「应用程序」后在终端运行 <code>xattr -cr /Applications/办公文档查看器.app</code> 即可正常启动。</div>
+                <div class="faq-q">5. 支持打开纯文本和 Markdown 文件吗？中文乱码怎么办？</div>
+                <div class="faq-a">支持。现已支持 <code>.txt</code>、<code>.md</code>、<code>.markdown</code>、<code>.log</code>、<code>.json</code>、<code>.xml</code>、<code>.ini</code>、<code>.conf</code>、<code>.cfg</code>、<code>.yaml</code>、<code>.yml</code>、<code>.tsv</code> 及无扩展名纯文本文件。软件会自动识别 <code>UTF-8</code>、<code>UTF-16 LE/BE</code> 与 <code>GB18030</code>（兼容 GBK/GB2312），如遇特殊编码可在阅读栏左上角下拉菜单手动切换。此外支持大文件分批加载、自动换行、行号、等宽/正文字体切换、深色护眼模式、JSON 格式化、Markdown 渲染预览及大纲目录导航，以及 <strong><code>Ctrl/Cmd + F</code> 页内查找</strong> 和一键导出 A4 PDF。</div>
             </div>
 
             <div class="faq-item">
-                <div class="faq-q">6. 如何反馈 Bug 或联系作者？</div>
+                <div class="faq-q">6. OFD 发票、旧版 DOC 或文本打开后可以转成 PDF 打印吗？</div>
+                <div class="faq-a">可以。点击顶部工具栏右侧的 <strong>“另存为 PDF”</strong>（或按 <code>Ctrl+S</code> / <code>Cmd+S</code>），即可将 OFD（含电子印章）、DOC/DOCX/WPS、表格（支持多工作表）及纯文本/Markdown 导出为标准 PDF 文件。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">7. macOS 首次打开提示“无法验证开发者”或“已损坏”怎么办？</div>
+                <div class="faq-a">由于免费独立分发的 macOS 版未经过 Apple 公证（Notarization），首次从浏览器下载打开时可能被 Gatekeeper 拦截。请打开 <strong>「系统设置 → 隐私与安全性」</strong> 点击 <strong>“仍要打开”</strong>；或将软件拖入「应用程序」后在终端运行 <code>xattr -cr /Applications/办公文档查看器.app</code> 即可正常启动。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">8. 如何反馈 Bug 或联系作者？</div>
                 <div class="faq-a">欢迎发送邮件至 <a href="mailto:hi1000@139.com" style="color: var(--accent);">hi1000@139.com</a> 或前往 <a href="https://github.com/kinson5/OfficeDocViewer/issues" style="color: var(--accent);">GitHub Issues</a> 提交反馈，附上您的系统版本（如 Win7 32位 / macOS Sequoia）与问题描述即可。</div>
             </div>
         </div>

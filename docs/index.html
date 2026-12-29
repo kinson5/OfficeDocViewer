@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OfficeDocViewer · 办公文档查看器 v1.0.2 - 免费纯离线跨格式文档预览工具</title>
+    <title>OfficeDocViewer · 办公文档查看器 v1.0.3 - 免费纯离线跨格式文档预览工具</title>
     <link rel="icon" type="image/png" href="./assets/app-icon.png">
-    <meta name="description" content="OfficeDocViewer v1.0.2 — 免费、纯离线、兼容 Win7 32位~Win11 的轻量办公文档查看器。支持 OFD 国标版式与电子印章、WPS (.et/.wps)、Office (.docx/.xlsx/.xls/.csv) 与 PDF 预览及一键另存为 PDF。">
+    <meta name="description" content="OfficeDocViewer v1.0.3 — 免费、纯离线、兼容 Win7 32位~Win11 与 macOS 的轻量办公文档查看器。支持 OFD 国标版式与电子印章、WPS (.et/.wps)、Office (.doc/.docx/.xlsx/.xls/.csv)、PDF 与纯文本/Markdown 预览及一键导出 PDF。">
     <style>
         :root {
             --primary: #2563EB;
@@ -325,6 +325,53 @@
         .app-card p { font-size: 13.5px; color: var(--text-sec); margin-bottom: 12px; }
         .app-card-cta { font-size: 13px; font-weight: 600; color: var(--primary); }
 
+        .changelog-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .changelog-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px 22px;
+        }
+        .changelog-item.latest {
+            border-color: rgba(37, 99, 235, 0.45);
+        }
+        .changelog-head {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-bottom: 10px;
+        }
+        .changelog-ver {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .changelog-date {
+            font-size: 13px;
+            color: var(--text-sec);
+        }
+        .changelog-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.14);
+            color: #3B82F6;
+        }
+        .changelog-item ul {
+            padding-left: 18px;
+            font-size: 14px;
+            color: var(--text-sec);
+            line-height: 1.7;
+        }
+        .changelog-item li { margin-bottom: 4px; }
+        .changelog-item strong { color: var(--text-main); }
+
         footer {
             margin-top: 64px;
             padding-top: 24px;
@@ -351,7 +398,7 @@
             <div><span class="slogan-badge">免费软件 · 纯本地离线 · Windows (Win7 32位~Win11) &amp; macOS (Apple Silicon + Intel)</span></div>
             <h1>OfficeDocViewer · 办公文档查看器</h1>
             <div class="meta-strip">
-                <span>版本：<strong>1.0.2</strong></span>
+                <span>版本：<strong>1.0.3</strong></span>
                 <span>·</span>
                 <span>作者：<strong>Qinxuan Wu</strong></span>
                 <span>·</span>
@@ -360,13 +407,14 @@
                 <span>反馈邮箱：<a href="mailto:hi1000@139.com">hi1000@139.com</a></span>
             </div>
             <p class="subtitle">
-                专为快速阅览与转换打造的跨平台轻量文档查看器。无需登录、支持托盘秒开且安装仅默认关联 OFD/PDF，原生支持国标 <strong>OFD 发票公文</strong>、<strong>WPS (.et/.wps)</strong>、<strong>Office (.docx/.xlsx/.xls/.csv)</strong> 与 <strong>PDF</strong>。
+                专为快速阅览与转换打造的跨平台轻量文档查看器。支持 <strong>380px 极窄窗口侧边拖放</strong>、<strong>.doc / .wps 极速离线直开</strong>与常驻 COM 加速，原生支持国标 <strong>OFD 发票公文</strong>、<strong>WPS (.et/.wps)</strong>、<strong>Office (.doc/.docx/.xlsx/.xls/.csv)</strong>、<strong>PDF</strong> 与<strong>纯文本 / Markdown</strong>。
             </p>
             <div class="nav-links">
-                <a class="btn btn-primary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.2/OfficeDocViewer-Setup-1.0.2-x64.exe">下载 Windows 64位 (v1.0.2)</a>
-                <a class="btn btn-secondary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.2/OfficeDocViewer-Setup-1.0.2-ia32.exe">Windows 32位 / Win7</a>
-                <a class="btn btn-primary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-mac-arm64.dmg">下载 macOS (M芯片)</a>
-                <a class="btn btn-secondary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-mac-x64.dmg">macOS (Intel)</a>
+                <a class="btn btn-primary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.3/OfficeDocViewer-Setup-1.0.3-x64.exe">下载 Windows 64位 (v1.0.3)</a>
+                <a class="btn btn-secondary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.3/OfficeDocViewer-Setup-1.0.3-ia32.exe">Windows 32位 / Win7</a>
+                <a class="btn btn-primary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.3/OfficeDocViewer-1.0.3-mac-arm64.dmg">下载 macOS (M芯片)</a>
+                <a class="btn btn-secondary" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.3/OfficeDocViewer-1.0.3-mac-x64.dmg">macOS (Intel)</a>
+                <a class="btn btn-secondary" href="#changelog">更新日志</a>
                 <a class="btn btn-secondary" href="#downloads">全部版本与校验</a>
             </div>
         </header>
@@ -409,27 +457,27 @@
             <div class="card">
                 <div class="card-icon">📊</div>
                 <h3>WPS (.et / .wps) 与 Office</h3>
-                <p>通过文件头魔数智能识别格式，离线直接打开 .et / .xlsx / .xls / .csv 表格（含多工作表与中文 GB18030 自动解码）及 OOXML .docx / .wps。</p>
+                <p>通过文件头魔数识别格式，离线直开 .et / .xlsx / .xls / .csv 表格（多工作表与 GB18030 解码）、OOXML .docx/.wps，以及极速离线解析标准 .doc 与兼容 .wps（含段落与表格）。</p>
             </div>
             <div class="card">
-                <div class="card-icon">📄</div>
-                <h3>一键高保真另存为 PDF</h3>
-                <p>支持将 OFD 发票、DOCX/WPS 公文、电子表格直接导出为标准 PDF 文件；打开 PDF 源文件时也可无损直出，方便打印与报销归档。</p>
+                <div class="card-icon">📝</div>
+                <h3>纯文本与 Markdown 阅读</h3>
+                <p>支持 .txt / .md / .log / .json / .xml / .ini / .yaml / .tsv 及无扩展名纯文本。自动与手动切换 UTF-8/UTF-16/GB18030，支持大文件分批加载、Markdown 预览大纲与 Ctrl/Cmd+F 查找。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🪟</div>
+                <h3>380px 窄窗与无死角拖放</h3>
+                <p>最小窗口宽度降至 380px（&lt; 1/3 屏幕）并自动记忆尺寸位置；响应式工具栏与浮层侧边栏，文件可直接拖放到已打开的 PDF / 文档文本区无缝切换。</p>
             </div>
             <div class="card">
                 <div class="card-icon">⚡</div>
-                <h3>托盘秒开与低配机友好</h3>
-                <p>提供 64 位（x64 硬件加速）与 32 位（ia32 兼容 Win7）双版本。支持可选托盘驻留极速唤起（后台释放文档内存）、解析引擎懒加载、空闲预热、V8 字节码缓存及并行预读。</p>
-            </div>
-            <div class="card">
-                <div class="card-icon">🛡️</div>
-                <h3>旧版私有 WPS 智能兜底</h3>
-                <p>Windows 上遇到无法纯离线解析的老版本私有二进制或加密 .wps/.et/.doc 时，自动尝试调用本机已装 WPS/Office COM 静默转换预览。</p>
+                <h3>常驻 COM 加速与低配机友好</h3>
+                <p>需要高保真转换旧版私有 .doc/.wps 时，Windows 后台常驻复用 WPS/Office 实例并缓存结果，免反复冷启动；支持托盘秒开、引擎懒加载、64位硬件加速与 Win7 32位兼容。</p>
             </div>
             <div class="card">
                 <div class="card-icon">🔒</div>
                 <h3>纯本地运行，零广告零追踪</h3>
-                <p>无弹窗、无捆绑、无需登录账号、不上传任何发票或合同文件，断网或政企内网环境同样开箱即用。</p>
+                <p>无弹窗、无捆绑、无需登录账号、不上传任何发票或合同文件，支持一键另存为 PDF，断网或政企内网环境同样开箱即用。</p>
             </div>
         </div>
 
@@ -471,13 +519,19 @@
                     </tr>
                     <tr>
                         <td><code>.doc</code> / 老版私有 <code>.wps</code></td>
-                        <td>展示格式说明与转换建议卡片</td>
-                        <td>自动调用本机 WPS/Word 转换</td>
-                        <td>转换后可导出</td>
+                        <td>极速离线正文/表格解析（加密除外）</td>
+                        <td>一键切换常驻 COM 高保真预览与缓存</td>
+                        <td>支持导出 PDF</td>
+                    </tr>
+                    <tr>
+                        <td><code>.txt</code> / <code>.md</code> / <code>.log</code> / <code>.json</code> / <code>.xml</code> / <code>.ini</code> 等</td>
+                        <td>完整支持（编码识别 / 查找 / MD 预览大纲）</td>
+                        <td>—</td>
+                        <td>A4 排版导出</td>
                     </tr>
                     <tr>
                         <td><code>.pdf</code></td>
-                        <td>内置 PDF 阅读器直接展示</td>
+                        <td>内置 PDF 阅读器直接展示（支持文本区拖放）</td>
                         <td>—</td>
                         <td>无损直接另存</td>
                     </tr>
@@ -485,8 +539,53 @@
             </table>
         </div>
 
-        <h2 class="section-title" id="downloads">下载与文件校验 (v1.0.2)</h2>
-        <p class="section-desc">Windows 托盘秒开与启动优化版已更新至 <a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/tag/v1.0.2">GitHub Releases v1.0.2</a>（安装仅自动关联 OFD 与 PDF；64 位推荐 Win10/11，32 位兼容 Win7）；macOS 版本托管于 <a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/tag/v1.0.0">v1.0.0</a>。</p>
+        <h2 class="section-title" id="changelog">更新日志 (Changelog)</h2>
+        <p class="section-desc">完整版本说明请查看 GitHub <a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/blob/main/CHANGELOG.md">CHANGELOG.md</a>：</p>
+        <div class="changelog-list">
+            <div class="changelog-item latest">
+                <div class="changelog-head">
+                    <span class="changelog-ver">v1.0.3</span>
+                    <span class="changelog-badge">最新版本</span>
+                    <span class="changelog-date">2026-12-29 · Windows &amp; macOS 全平台更新</span>
+                </div>
+                <ul>
+                    <li><strong>窄窗与响应式工具栏</strong>：最小窗口由 <code>900×600</code> 降至 <code>380×400</code>（&lt; 1/3 屏宽）并记忆窗口尺寸位置；窄屏自动折叠低频按钮至右侧 <code>⋯</code> 更多菜单，侧边栏浮层叠加不挤压正文。</li>
+                    <li><strong>全区域无死角拖放</strong>：重构全局拖放并修复 PDF/转换预览 <code>iframe</code> 吞事件问题，文件可直接拖放到已打开文档的正文文本区；支持无扩展名纯文本嗅探。</li>
+                    <li><strong>.doc / .wps 极速离线预览与 COM 提速</strong>：内置纯 JS 离线解析器毫秒级直开段落、表格与嵌套 OOXML，顶部一键切换本机高保真预览；Windows 后台常驻复用 COM 实例并缓存会话结果，告别反复冷启动。</li>
+                    <li><strong>新增纯文本与 Markdown 支持</strong>：支持 <code>.txt / .md / .log / .json / .xml / .ini / .conf / .yaml / .tsv</code>，提供 UTF-8/UTF-16/GB18030 自动与手动编码切换、大文件分批加载、换行/行号/等宽/深色护眼模式、JSON 格式化、Markdown 渲染与大纲、<code>Ctrl/Cmd+F</code> 查找及 A4 PDF 导出。</li>
+                </ul>
+            </div>
+            <div class="changelog-item">
+                <div class="changelog-head">
+                    <span class="changelog-ver">v1.0.2</span>
+                    <span class="changelog-date">2026-12-15</span>
+                </div>
+                <ul>
+                    <li>新增可选系统托盘驻留极速启动（关闭窗口自动释放文档内存，双击秒显）；默认文件关联精简为仅 <code>.ofd</code> 与 <code>.pdf</code>；启动链路进一步微优化。</li>
+                </ul>
+            </div>
+            <div class="changelog-item">
+                <div class="changelog-head">
+                    <span class="changelog-ver">v1.0.1</span>
+                    <span class="changelog-date">2026-12-14</span>
+                </div>
+                <ul>
+                    <li>Windows 启动专项优化：窗口秒显防白屏、OFD 引擎按需懒加载、V8 字节码缓存、并行预读启动文件，并新增原生 64 位（<code>x64</code>）版本。</li>
+                </ul>
+            </div>
+            <div class="changelog-item">
+                <div class="changelog-head">
+                    <span class="changelog-ver">v1.0.0</span>
+                    <span class="changelog-date">2026-12-01</span>
+                </div>
+                <ul>
+                    <li>首个跨平台正式版发布，支持 Windows（兼容 Win7 32位）与 macOS（Apple Silicon / Intel）下的 OFD、WPS、Office 与 PDF 离线预览及导出。</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="downloads">下载与文件校验 (v1.0.3)</h2>
+        <p class="section-desc">Windows（64位推荐 Win10/11，32位兼容 Win7）与 macOS（Apple Silicon / Intel）均已更新至 <a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/tag/v1.0.3">GitHub Releases v1.0.3</a>（安装仅自动关联 OFD 与 PDF）。</p>
         <div class="table-card">
             <table>
                 <thead>
@@ -500,45 +599,45 @@
                 <tbody>
                     <tr>
                         <td>Windows 64位标准安装版（推荐）</td>
-                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.2/OfficeDocViewer-Setup-1.0.2-x64.exe">OfficeDocViewer-Setup-1.0.2-x64.exe</a></td>
+                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.3/OfficeDocViewer-Setup-1.0.3-x64.exe">OfficeDocViewer-Setup-1.0.3-x64.exe</a></td>
                         <td>61 MB</td>
-                        <td><code>c28dbda1cc756e3a25ec025e981ff15b3d0d37a96e3b1e4d5fe0cca756f0b33c</code></td>
+                        <td><code>ad7f074ad589bfcbb8746738c5b893af2304e68f433eda0d8eef218e74d31200</code></td>
                     </tr>
                     <tr>
                         <td>Windows 64位绿色便携版</td>
-                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.2/OfficeDocViewer-1.0.2-x64-win.zip">OfficeDocViewer-1.0.2-x64-win.zip</a></td>
+                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.3/OfficeDocViewer-1.0.3-x64-win.zip">OfficeDocViewer-1.0.3-x64-win.zip</a></td>
                         <td>83 MB</td>
-                        <td><code>fbd8aaa77101943610ce1b11921c52acabee09f1ef8125603b48e2580ff260a6</code></td>
+                        <td><code>ae93c4a1df52e0f5d0533ccc83ae506b28ee09c724338ca291d6a1aa61ac7baa</code></td>
                     </tr>
                     <tr>
                         <td>Windows 32位标准安装版（Win7 兼容）</td>
-                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.2/OfficeDocViewer-Setup-1.0.2-ia32.exe">OfficeDocViewer-Setup-1.0.2-ia32.exe</a></td>
-                        <td>57 MB</td>
-                        <td><code>1017ec242d3f1e3fcfef5bb3412644294a1afa151948605662866ad6e9414409</code></td>
+                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.3/OfficeDocViewer-Setup-1.0.3-ia32.exe">OfficeDocViewer-Setup-1.0.3-ia32.exe</a></td>
+                        <td>58 MB</td>
+                        <td><code>28b1dfe257ea8427230cfbe94acf6160b86f68d25049d0c83dbdae85abf8b824</code></td>
                     </tr>
                     <tr>
                         <td>Windows 32位绿色便携版（Win7 兼容）</td>
-                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.2/OfficeDocViewer-1.0.2-ia32-win.zip">OfficeDocViewer-1.0.2-ia32-win.zip</a></td>
+                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.3/OfficeDocViewer-1.0.3-ia32-win.zip">OfficeDocViewer-1.0.3-ia32-win.zip</a></td>
                         <td>78 MB</td>
-                        <td><code>b8f9c2dd22d58f0adbf208e70da563afca6fdfd62896a3352f3ea90ff9502de6</code></td>
+                        <td><code>6ef6e6215860d1ff38250b55c0b196237fb5391299ee4d33a4f2bc601e138c91</code></td>
                     </tr>
                     <tr>
-                        <td>macOS（Apple Silicon M1–M4 · v1.0.0）</td>
-                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-mac-arm64.dmg">OfficeDocViewer-1.0.0-mac-arm64.dmg</a></td>
+                        <td>macOS（Apple Silicon M1–M4）</td>
+                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.3/OfficeDocViewer-1.0.3-mac-arm64.dmg">OfficeDocViewer-1.0.3-mac-arm64.dmg</a></td>
                         <td>103 MB</td>
-                        <td><code>e3f056ac65facb587e535a7b0dfacc839b4d1a487d83a8d06bec5654e40633a3</code></td>
+                        <td><code>35f6df55230cbe05fcd24d4a2a89273b489993195f323f436ceb21e0ccef7501</code></td>
                     </tr>
                     <tr>
-                        <td>macOS（Intel x64 · v1.0.0）</td>
-                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.0/OfficeDocViewer-1.0.0-mac-x64.dmg">OfficeDocViewer-1.0.0-mac-x64.dmg</a></td>
+                        <td>macOS（Intel x64）</td>
+                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.3/OfficeDocViewer-1.0.3-mac-x64.dmg">OfficeDocViewer-1.0.3-mac-x64.dmg</a></td>
                         <td>106 MB</td>
-                        <td><code>c0b71a7fa283873e07cb9220e6ccf0eaae1efea1b07099f1caaffe9ec310cbf2</code></td>
+                        <td><code>859c9cb36c1874c443fbe869f1e5a3eca6c72b8e9bf8c3d63237bbe1245ef05c</code></td>
                     </tr>
                     <tr>
-                        <td>校验文件 (Windows v1.0.2)</td>
-                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.2/SHA256SUMS.txt">SHA256SUMS.txt</a></td>
-                        <td>406 B</td>
-                        <td>可用于命令行核对 Windows v1.0.2 下载完整性</td>
+                        <td>校验文件 (v1.0.3)</td>
+                        <td><a class="dl-link" href="https://github.com/kinson5/OfficeDocViewer/releases/download/v1.0.3/SHA256SUMS.txt">SHA256SUMS.txt</a></td>
+                        <td>608 B</td>
+                        <td>可用于命令行核对全部 v1.0.3 文件完整性</td>
                     </tr>
                 </tbody>
             </table>
@@ -601,13 +700,14 @@
 
         <footer>
             <div class="footer-links">
+                <a href="https://github.com/kinson5/OfficeDocViewer/blob/main/CHANGELOG.md">更新日志</a>
                 <a href="./support.html">使用说明与常见问题</a>
                 <a href="./privacy.html">隐私声明</a>
                 <a href="https://github.com/kinson5/OfficeDocViewer">GitHub 项目主页</a>
                 <a href="https://github.com/kinson5/OfficeDocViewer/issues">提交问题反馈</a>
                 <a href="mailto:hi1000@139.com">反馈邮箱：hi1000@139.com</a>
             </div>
-            <div>Copyright © 2026 Qinxuan Wu · OfficeDocViewer v1.0.2</div>
+            <div>Copyright © 2026 Qinxuan Wu · OfficeDocViewer v1.0.3</div>
         </footer>
     </div>
 
