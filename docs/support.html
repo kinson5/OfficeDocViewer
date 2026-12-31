@@ -49,7 +49,7 @@
         <a href="./index.html" class="back-link">← 返回 OfficeDocViewer 主页</a>
         <div class="content-card">
             <h1>使用说明与常见问题 (Support &amp; FAQ)</h1>
-            <p class="subtitle">OfficeDocViewer v1.0.3 · 作者：Qinxuan Wu · 反馈邮箱：<a href="mailto:hi1000@139.com" style="color: var(--accent);">hi1000@139.com</a> · <a href="https://github.com/kinson5/OfficeDocViewer/blob/main/CHANGELOG.md" style="color: var(--accent);">更新日志</a></p>
+            <p class="subtitle">OfficeDocViewer v1.0.4 · 作者：Qinxuan Wu · 反馈邮箱：<a href="mailto:hi1000@139.com" style="color: var(--accent);">hi1000@139.com</a> · <a href="https://github.com/kinson5/OfficeDocViewer/blob/main/CHANGELOG.md" style="color: var(--accent);">更新日志</a></p>
 
             <div class="faq-item">
                 <div class="faq-q">1. 安装包提示“Windows 已保护你的电脑”怎么办？</div>
@@ -77,17 +77,27 @@
             </div>
 
             <div class="faq-item">
-                <div class="faq-q">6. OFD 发票、旧版 DOC 或文本打开后可以转成 PDF 打印吗？</div>
+                <div class="faq-q">6. 切换文档时如何锁定缩放比例（如一直保持“适合宽度”）？</div>
+                <div class="faq-a">从 <strong>v1.0.4</strong> 起，软件默认开启 <strong>缩放比例锁定</strong>：选一次「适合宽度」「适合页面」或任意缩放比例后，再打开 <code>.docx</code> / <code>.doc</code> / <code>.wps</code> / <code>.ofd</code> / <code>.et</code> 等文档都会自动保持，调整窗口大小或收放侧边栏也会自动重算；如需关闭可点击工具栏缩放区右侧的锁形按钮（或在「视图」菜单取消勾选）。同时已修复窄窗下 <code>.docx</code> 居中导致左侧内容裁切的问题，放大后亦可完整横向滚动查看。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">7. 支持多标签页吗？为什么只打开 1 个文档时看不到标签栏？</div>
+                <div class="faq-a">支持。<strong>v1.0.4</strong> 采用内存友好型「单画布 + 轻量状态快照」多标签架构：打开 0~1 个文档时自动隐藏标签栏以节省屏幕高度；打开 <strong>≥ 2 个文档</strong>（支持多选打开或一次拖入多个文件）时自动显示紧凑标签栏。重复打开同路径文件会自动切回已有标签，支持 <code>×</code> / 中键关闭、右键菜单（关闭其他/关闭右侧/在文件夹中显示），以及 <code>Ctrl/Cmd + W</code> 关闭当前标签、<code>Ctrl + Tab</code> / <code>Ctrl + Shift + Tab</code> 快速切换。</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q">8. OFD 发票、旧版 DOC 或文本打开后可以转成 PDF 打印吗？</div>
                 <div class="faq-a">可以。点击顶部工具栏右侧的 <strong>“另存为 PDF”</strong>（或按 <code>Ctrl+S</code> / <code>Cmd+S</code>），即可将 OFD（含电子印章）、DOC/DOCX/WPS、表格（支持多工作表）及纯文本/Markdown 导出为标准 PDF 文件。</div>
             </div>
 
             <div class="faq-item">
-                <div class="faq-q">7. macOS 首次打开提示“无法验证开发者”或“已损坏”怎么办？</div>
+                <div class="faq-q">9. macOS 首次打开提示“无法验证开发者”或“已损坏”怎么办？</div>
                 <div class="faq-a">由于免费独立分发的 macOS 版未经过 Apple 公证（Notarization），首次从浏览器下载打开时可能被 Gatekeeper 拦截。请打开 <strong>「系统设置 → 隐私与安全性」</strong> 点击 <strong>“仍要打开”</strong>；或将软件拖入「应用程序」后在终端运行 <code>xattr -cr /Applications/办公文档查看器.app</code> 即可正常启动。</div>
             </div>
 
             <div class="faq-item">
-                <div class="faq-q">8. 如何反馈 Bug 或联系作者？</div>
+                <div class="faq-q">10. 如何反馈 Bug 或联系作者？</div>
                 <div class="faq-a">欢迎发送邮件至 <a href="mailto:hi1000@139.com" style="color: var(--accent);">hi1000@139.com</a> 或前往 <a href="https://github.com/kinson5/OfficeDocViewer/issues" style="color: var(--accent);">GitHub Issues</a> 提交反馈，附上您的系统版本（如 Win7 32位 / macOS Sequoia）与问题描述即可。</div>
             </div>
         </div>
